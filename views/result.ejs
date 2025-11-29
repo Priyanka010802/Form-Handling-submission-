@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Submitted Data - Student Registration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Professional Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --glass-bg: rgba(255, 255, 255, 0.92);
+      --glass-border: rgba(148, 163, 184, 0.25);
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #10b981;
+      --text-main: #0f172a;
+      --text-muted: #6b7280;
+      --border-subtle: #e5e7eb;
+      --shadow-glass: 0 25px 60px rgba(15, 23, 42, 0.25);
+      --shadow-table: 0 10px 35px rgba(15, 23, 42, 0.15);
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      padding: 32px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+    }
+
+    .page-container {
+      max-width: 900px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Success Header */
+    .success-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+      padding: 32px 24px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(12px);
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--success), #059669);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: white;
+      box-shadow: 0 16px 40px rgba(16, 185, 129, 0.3);
+    }
+
+    .success-title {
+      font-size: 28px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--text-main), #374151);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 0;
+    }
+
+    .success-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 420px;
+      line-height: 1.6;
+    }
+
+    /* Data Card */
+    .data-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-glass);
+      overflow: hidden;
+      animation: slideUp 0.6s var(--transition);
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(30px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      padding: 24px 28px;
+      color: white;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .data-count {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* Professional Table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+    }
+
+    .data-table th {
+      background: white;
+      color: var(--text-main);
+      padding: 18px 24px;
+      font-weight: 600;
+      font-size: 14px;
+      text-transform: capitalize;
+      letter-spacing: 0.025em;
+      border-bottom: 2px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .data-table td {
+      padding: 18px 24px;
+      font-size: 15px;
+      border-bottom: 1px solid #f8fafc;
+      vertical-align: top;
+    }
+
+    .data-table tbody tr {
+      transition: var(--transition);
+    }
+
+    .data-table tbody tr:hover {
+      background: linear-gradient(90deg, #f8fafc 0%, #f1f5f9 100%);
+      transform: scale(1.002);
+      box-shadow: inset 0 1px 0 rgba(148, 163, 184, 0.1);
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .field-value {
+      font-weight: 500;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .field-key {
+      font-weight: 600;
+      color: var(--primary);
+      min-width: 140px;
+    }
+
+    /* Action Buttons */
+    .action-section {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      padding: 28px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all var(--transition);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 35px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      background: white;
+      transform: translateY(-2px);
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      body {
+        padding: 24px 16px;
+      }
+
+      .page-container {
+        gap: 20px;
+      }
+
+      .success-header {
+        padding: 24px 20px;
+      }
+
+      .success-title {
+        font-size: 24px;
+      }
+
+      .data-card {
+        border-radius: var(--radius-md);
+      }
+
+      .card-header,
+      .action-section {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .data-table th,
+      .data-table td {
+        padding: 14px 16px;
+        font-size: 14px;
+      }
+
+      .data-table {
+        font-size: 13px;
+      }
+
+      .action-section {
+        flex-direction: column;
+      }
+
+      .btn {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .field-key {
+        min-width: 110px;
+        font-size: 13px;
+      }
+
+      .data-table th,
+      .data-table td {
+        padding: 12px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-container" role="main">
+    <!-- Success Header -->
+    <header class="success-header" aria-label="Submission confirmation">
+      <div class="success-icon" role="img" aria-label="Success checkmark">✅</div>
+      <h1 class="success-title">Registration Submitted Successfully!</h1>
+      <p class="success-subtitle">
+        Your student information has been securely saved in our database. Here's a
+        summary of what you submitted.
+      </p>
+    </header>
+
+    <!-- Data Display Card -->
+    <section class="data-card" aria-labelledby="data-title">
+      <header class="card-header">
+        <h2 class="card-title" id="data-title">
+          📋 Submitted Information
+          <span class="data-count">
+            <% Object.keys(data).length %> fields
+          </span>
+        </h2>
+      </header>
+
+      <div class="table-wrapper">
+        <table class="data-table" role="table" aria-describedby="data-help">
+          <% for (const key in data) { %>
+            <tr role="row">
+              <th scope="row" class="field-key"><%= key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase()) %></th>
+              <td class="field-value"><%= data[key] %></td>
+            </tr>
+          <% } %>
+        </table>
+      </div>
+    </section>
+
+    <!-- Action Buttons -->
+    <section class="action-section" aria-label="Navigation actions">
+      <a href="/" class="btn btn-primary" aria-label="Return to registration form">
+        ← Back to Form
+      </a>
+      <a href="/print" class="btn btn-secondary" onclick="window.print()" aria-label="Print this page">
+        🖨️ Print/Save
+      </a>
+    </section>
+  </main>
+
+  <script>
+    // Smooth page load animation trigger
+    document.addEventListener('DOMContentLoaded', () => {
+      document.body.style.opacity = '0';
+      document.body.style.transition = 'opacity 0.3s ease';
+      setTimeout(() => {
+        document.body.style.opacity = '1';
+      }, 100);
+    });
+
+    // Print optimization
+    window.addEventListener('beforeprint', () => {
+      document.querySelector('.action-section').style.display = 'none';
+    });
+    
+    window.addEventListener('afterprint', () => {
+      document.querySelector('.action-section').style.display = 'flex';
+    });
+  </script>
+</body>
+</html>

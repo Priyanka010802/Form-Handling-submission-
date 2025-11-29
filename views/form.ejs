@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Registration Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Professional Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-overlay: rgba(9, 16, 34, 0.85);
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --border-subtle: #e5e7eb;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --danger: #dc2626;
+      --radius-md: 10px;
+      --radius-lg: 18px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.35);
+      --transition-fast: 0.2s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      color: var(--text-main);
+      background:
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.3), rgba(15, 23, 42, 0.9)),
+        url("https://media.istockphoto.com/id/1339994121/photo/businesswoman-working-in-front-of-laptop-taking-notes-blue-hologram-glowing-digital.jpg?s=2048x2048&w=is&k=20&c=x4tOKuhals3So1A-j5_uZlihqJC-EVaAdEs-dJsim2I=")
+          center/cover no-repeat fixed;
+    }
+
+    .page-shell {
+      max-width: 1100px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    /* Info panel (left side) */
+    .info-panel {
+      color: #e5e7eb;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      margin-bottom: 16px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .info-title {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .info-subtitle {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #cbd5f5;
+      max-width: 440px;
+      margin-bottom: 24px;
+    }
+
+    .info-highlight {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: #cbd5f5;
+    }
+
+    .info-highlight span {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    /* Form container (right side) */
+    .form-card {
+      background: rgba(248, 250, 252, 0.97);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 28px 26px 26px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      backdrop-filter: blur(16px);
+      animation: slideDown 0.6s var(--transition-fast);
+    }
+
+    .form-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at 0% 0%,
+        rgba(37, 99, 235, 0.11),
+        transparent 50%
+      );
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-32px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .form-header {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 18px;
+    }
+
+    .form-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #0f172a;
+    }
+
+    .form-caption {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    hr.form-divider {
+      border: none;
+      border-top: 1px solid var(--border-subtle);
+      margin: 14px 0 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 18px;
+    }
+
+    .form-row-full {
+      grid-column: 1 / -1;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .field-label {
+      font-weight: 500;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .field-label span.required {
+      color: var(--danger);
+      font-weight: 600;
+      margin-left: 3px;
+    }
+
+    .field-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .input,
+    .input-radio-group {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      padding: 9px 11px;
+      font-size: 14px;
+      outline: none;
+      background: #f9fafb;
+      color: var(--text-main);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast),
+        background var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .input {
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .input::placeholder {
+      color: #9ca3af;
+    }
+
+    .input-radio-group {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      background: #f9fafb;
+    }
+
+    .input-radio-group label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #111827;
+      cursor: pointer;
+    }
+
+    .input-radio-group input[type="radio"] {
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .form-footer {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .submit-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      cursor: pointer;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.35);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+        background var(--transition-fast);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(37, 99, 235, 0.42);
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.32);
+    }
+
+    .btn-primary-icon {
+      font-size: 16px;
+    }
+
+    .note {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .note strong {
+      color: #0f172a;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .page-shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .info-panel {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 16px;
+      }
+
+      .form-card {
+        padding: 22px 18px 20px;
+      }
+
+      .form-title {
+        font-size: 19px;
+      }
+
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <!-- Left info section -->
+    <section class="info-panel">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        <span>Secure student onboarding</span>
+      </div>
+      <h1 class="info-title">Student Registration Portal</h1>
+      <p class="info-subtitle">
+        Share your academic and contact details to help us create your student profile
+        and keep you updated with important batch announcements.
+      </p>
+      <div class="info-highlight">
+        <span>Verified records</span>
+        <span>Secure data handling</span>
+        <span>Course-based communication</span>
+      </div>
+    </section>
+
+    <!-- Form card -->
+    <section class="form-card" aria-label="Student registration form">
+      <header class="form-header">
+        <h2 class="form-title">Student Registration Form</h2>
+        <p class="form-caption">
+          Fields marked with <span style="color:#dc2626">*</span> are mandatory.
+        </p>
+      </header>
+
+      <hr class="form-divider" />
+
+      <form action="/saveform" method="POST" novalidate>
+        <div class="form-grid">
+          <!-- First Name -->
+          <div class="field">
+            <label class="field-label">
+              First Name <span class="required">*</span>
+            </label>
+            <input
+              type="text"
+              name="firstName"
+              class="input"
+              placeholder="e.g. Name"
+              required
+            />
+          </div>
+
+          <!-- Last Name -->
+          <div class="field">
+            <label class="field-label">
+              Last Name <span class="required">*</span>
+            </label>
+            <input
+              type="text"
+              name="lastName"
+              class="input"
+              placeholder="e.g. Last Name"
+              required
+            />
+          </div>
+
+          <!-- Age -->
+          <div class="field">
+            <label class="field-label">
+              Age <span class="required">*</span>
+            </label>
+            <input
+              type="number"
+              name="age"
+              class="input"
+              min="10"
+              max="80"
+              placeholder="e.g. Age"
+              required
+            />
+          </div>
+
+          <!-- Phone -->
+          <div class="field">
+            <label class="field-label">
+              Phone <span class="required">*</span>
+            </label>
+            <input
+              type="text"
+              name="phone"
+              class="input"
+              maxlength="15"
+              placeholder="e.g. Phone Number"
+              required
+            />
+          </div>
+
+          <!-- Email -->
+          <div class="field form-row-full">
+            <label class="field-label">
+              Email <span class="required">*</span>
+              <span class="field-hint">We will send you important updates here.</span>
+            </label>
+            <input
+              type="email"
+              name="email"
+              class="input"
+              placeholder="name@gmail.com"
+              required
+            />
+          </div>
+
+          <!-- Course -->
+          <div class="field">
+            <label class="field-label">
+              Course <span class="required">*</span>
+            </label>
+            <input
+              type="text"
+              name="course"
+              class="input"
+              placeholder="e.g. Course Name "
+              required
+            />
+          </div>
+
+          <!-- Batch -->
+          <div class="field">
+            <label class="field-label">
+              Batch <span class="required">*</span>
+            </label>
+            <input
+              type="text"
+              name="batch"
+              class="input"
+              placeholder="e.g. Batch "
+              required
+            />
+          </div>
+
+          <!-- Gender -->
+          <div class="field form-row-full">
+            <label class="field-label">
+              Gender <span class="required">*</span>
+            </label>
+            <div class="input-radio-group">
+              <label>
+                <input type="radio" name="gender" value="Male" required />
+                <span>Male</span>
+              </label>
+              <label>
+                <input type="radio" name="gender" value="Female" required />
+                <span>Female</span>
+              </label>
+              <label>
+                <input type="radio" name="gender" value="Other" required />
+                <span>Other</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Address -->
+          <div class="field form-row-full">
+            <label class="field-label">
+              Address <span class="required">*</span>
+            </label>
+            <input
+              type="text"
+              name="address"
+              class="input"
+              placeholder="House no., street, area"
+              required
+            />
+          </div>
+
+          <!-- City -->
+          <div class="field">
+            <label class="field-label">
+              City <span class="required">*</span>
+            </label>
+            <input
+              type="text"
+              name="city"
+              class="input"
+              placeholder="e.g. City"
+              required
+            />
+          </div>
+
+          <!-- State -->
+          <div class="field">
+            <label class="field-label">
+              State <span class="required">*</span>
+            </label>
+            <input
+              type="text"
+              name="state"
+              class="input"
+              placeholder="e.g. State"
+              required
+            />
+          </div>
+
+          <!-- Country -->
+          <div class="field form-row-full">
+            <label class="field-label">
+              Country <span class="required">*</span>
+            </label>
+            <input
+              type="text"
+              name="country"
+              class="input"
+              placeholder="e.g. India"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <div class="submit-row">
+            <button type="submit" class="btn-primary">
+              <span>Submit Registration</span>
+              <span class="btn-primary-icon">→</span>
+            </button>
+          </div>
+          <p class="note">
+            By submitting, you confirm that the information provided is
+            <strong>accurate and up to date</strong>. Your data is handled according to
+            our privacy policy.
+          </p>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
